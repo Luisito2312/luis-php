@@ -1,0 +1,8 @@
+{
+    "autoload": {
+        "psr-4": { "Meteorologica\\":"./" }
+    },
+    "require": {
+        "twig/twig": "^3.0"
+    }
+}
