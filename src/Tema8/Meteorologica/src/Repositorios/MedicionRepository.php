@@ -50,4 +50,21 @@ class MedicionRepository
         
     }
 
+    public function buscarPorTipo(TipoMedicion $tipo): ?array
+    {
+        $stmt = $this->pdo->query("SELECT * FROM medicion WHERE tipo = :tipo;");
+        $stmt->execute([
+            ":tipo" => $tipo
+        ]);
+
+        $fila = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        if(!$fila):
+            return null;
+        endif;
+
+        return $fila;
+
+    }
+
 }
