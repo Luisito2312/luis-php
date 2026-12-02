@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nueva incidencia - Underground</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark px-4 py-3">
+    <div class="d-flex align-items-center gap-4">
+        <span class="navbar-brand fw-bold mb-0">Underground</span>
+        <a class="nav-link text-white" href="estaciones.html.twig">Estaciones</a>
+    </div>
+</nav>
+<main class="container-fluid px-4 py-4">
+<h1 class="mb-4">Nueva incidencia – Estación: Sol (L1)</h1>
+<form action="#" method="post" class="card">
+    <div class="card-body">
+        <div class="mb-3">
+            <label for="codigo" class="form-label">Código</label>
+            <input id="codigo" class="form-control" type="text" />
+        </div>
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea id="descripcion" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="gravedad" class="form-label">Gravedad</label>
+            <select id="gravedad" class="form-select">
+                <option value="">Selecciona un nivel...</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+    </div>
+    <div class="card-footer text-end">
+        <a class="btn btn-outline-secondary" href="incidencias.html.twig">Cancelar</a>
+        <button class="btn btn-primary" type="submit">Registrar</button>
+    </div>
+</form>
+</main>
+</body>
+</html>

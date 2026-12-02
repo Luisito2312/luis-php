@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estaciones - Underground</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark px-4 py-3">
+        <div class="d-flex align-items-center gap-4">
+            <span class="navbar-brand fw-bold mb-0">Underground</span>
+            <a class="nav-link text-white" href="estaciones.html.twig">Estaciones</a>
+        </div>
+    </nav>
+    <main class="container-fluid px-4 py-4">
+        <h1 class="mb-4">Estaciones</h1>
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Estación</th>
+                        <th>Línea</th>
+                        <th>Incidencias sin resolver</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Moncloa</td>
+                        <td>L3</td>
+                        <td>
+                            <span class="badge text-bg-danger">3</span>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-primary btn-sm" href="listado.html.twig">Ver incidencias</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Gran Vía</td>
+                        <td>L1</td>
+                        <td>
+                            <span class="badge text-bg-warning">2</span>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-primary btn-sm" href="estaciones.html.twig">Ver incidencias</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Nuevos Ministerios</td>
+                        <td>L8</td>
+                        <td>
+                            <span class="badge text-bg-success">0</span>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-primary btn-sm" href="listado.html.twig">Ver incidencias</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

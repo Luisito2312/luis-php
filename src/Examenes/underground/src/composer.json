@@ -1,0 +1,12 @@
+{
+    "name": "underground/examen",
+    "require": {
+        "php": "^8.5",
+        "twig/twig": "^3.31.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Underground\\": "./"
+        }
+    }
+}
