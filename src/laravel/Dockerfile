@@ -1,20 +1,31 @@
-FROM php:8.5-apache
+FROM php:8.5-cli
 
-# actualizamos el sistema
-RUN apt-get update
+# Instalamos dependencias
+RUN apt-get update && apt-get install -y git unzip libzip-dev
 
-# instalamos librerías y dependencias necesarias
-RUN apt-get install -y git unzip zip curl libonig-dev libxml2-dev libzip-dev 
-RUN docker-php-ext-install pdo_mysql mbstring xml zip
+# Instalamos extensiones PHP
+RUN docker-php-ext-install pdo_mysql zip
 
-# activamos la reescritura en apache
-RUN a2enmod rewrite
-RUN rm -rf /var/lib/apt/lists/*
+# Instalamos Node.js y npm
+COPY --from=node:24 /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24 /usr/local/lib/node_modules /usr/local/lib/node_modules
 
-# montamos composer
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+# Instalamos Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# montamos Node.js
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y nodejs && rm -rf /var/lib/apt/lists/*
+ENV COMPOSER_ALLOW_SUPERUSER=1
+ENV COMPOSER_HOME=/opt/composer
 
-WORKDIR /var/www/html
+# Instalamos el instalador de Laravel
+RUN composer global require laravel/installer
+
+ENV PATH="/opt/composer/vendor/bin:${PATH}"
+
+# Establecemos el directorio de trabajo
+WORKDIR /workspace
+
+# Mantenemos activo el contenedor
+CMD ["sleep", "infinity"]

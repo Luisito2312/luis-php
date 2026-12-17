@@ -1,6 +1,0 @@
-{
-    "require": {
-        "laravel/installer": "^5.33",
-        "laravel/laravel": "^13.11"
-    }
-}

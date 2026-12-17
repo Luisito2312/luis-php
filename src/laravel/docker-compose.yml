@@ -1,7 +1,28 @@
 services:
   app:
     build: .
+    container_name: laravel
     ports:
-      - "80:80"
+      - "8000:8000"
+      - "5173:5173"
     volumes:
-      - ./src:/var/www/html
+      - ./src:/workspace
+
+  mysql:
+    image: mysql:8.4
+    container_name: laravel_bd
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: laravel_admin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+
+volumes:
+  mysql_data:
